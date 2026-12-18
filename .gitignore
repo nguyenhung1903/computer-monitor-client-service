@@ -1,4 +1,5 @@
 *.sh
+result
 # Python
 __pycache__/
 *.py[cod]
