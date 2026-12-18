@@ -20,37 +20,37 @@
           pkgs = pkgsFor system;
         in
         rec {
-          sys_monitor = pkgs.stdenv.mkDerivation {
-            pname = "sys_monitor";
+          sysmon-client = pkgs.stdenv.mkDerivation {
+            pname = "sysmon-client";
             version = "0.1.0";
             src = ./.;
 
             buildPhase = ''
-              runHook preBuild
-              $CXX -std=c++17 -O2 -Wall -Wextra -pthread sys_monitor.cpp -o sys_monitor
-              runHook postBuild
-            '';
+                runHook preBuild
+                $CXX -std=c++17 -O2 -Wall -Wextra -pthread ./sysmon-client.cpp -o sysmon-client
+                runHook postBuild
+              '';
 
             installPhase = ''
               runHook preInstall
-              install -Dm755 sys_monitor "$out/bin/sys_monitor"
+              install -Dm755 sysmon-client "$out/bin/sysmon-client"
               runHook postInstall
             '';
 
             meta = with pkgs.lib; {
               description = "Lightweight Linux system monitor reading /proc";
               platforms = platforms.linux;
-              mainProgram = "sys_monitor";
+              mainProgram = "sysmon-client";
             };
           };
 
-          default = sys_monitor;
+          default = sysmon-client;
         });
 
       apps = forAllSystems (system: {
         default = {
           type = "app";
-          program = "${self.packages.${system}.default}/bin/sys_monitor";
+          program = "${self.packages.${system}.default}/bin/sysmon-client";
         };
       });
 
